@@ -43,6 +43,13 @@ cd Funkin-3DS
 
 Copy the folder `3ds/build-data/funkin3ds/` to `sdmc:/3ds/funkin3ds/` on the SD card (about 330 MB). With the FTP server homebrew `ftpd` open on the console, `3ds/tools/deploy_3ds.sh ftp <console IP>` copies it over Wi-Fi. `build_all.sh` also builds `3ds/funkin3ds.3dsx`, and `3ds/tools/build_cia.sh` the `.cia` (needs `makerom`).
 
+### Build everything yourself
+
+`3ds/tools/build_release.sh` converts the game files and builds four files (`--skip-data` reuses the converted data when only the code changed):
+
+- `3ds/release/public/funkin3ds.cia` and `funkin3ds.3dsx`: the program alone, the same as the release downloads.
+- `3ds/release/private/funkin3ds-full.cia` and `funkin3ds-full.3dsx`: the program with all the data inside (~330 MB), so nothing else has to be copied to the SD card. They contain The Funkin' Crew's files: keep them for your own console and do not share them.
+
 Technical notes (in Spanish): [docs/3DS_PORT.md](docs/3DS_PORT.md).
 
 ## Credits and licences
