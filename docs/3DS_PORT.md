@@ -1,6 +1,6 @@
 # Friday Night Funkin' V-Slice para Nintendo 3DS (demake)
 
-Rama `feature/3ds-port`, empezada el 2026-12-08. Versión reducida del juego completo para 3DS (objetivo: New 3DS), con todo el contenido generado desde los archivos oficiales de V-Slice por un convertidor: el repositorio no contiene nada de The Funkin' Crew.
+Repositorio [leleletus/Funkin-3DS](https://github.com/leleletus/Funkin-3DS) (carpeta de trabajo `~/Funkin-3DS`), empezado el 2026-12-08 en la rama `feature/3ds-port` de leleletus/Funkin; desde el 2026-12-12 todo se hace aquí y esa rama queda como historial. Versión reducida del juego completo para 3DS (objetivo: New 3DS), con todo el contenido generado desde los archivos oficiales de V-Slice por un convertidor: el repositorio no contiene nada de The Funkin' Crew.
 
 ## Estado (2026-12-09, probado en Azahar)
 
@@ -69,7 +69,7 @@ Este es el único que lee los datos oficiales de V-Slice tal cual, así que se r
 
 ## Instalar en la 3DS (resumen)
 
-**Releases públicas:** en el repositorio aparte [leleletus/Funkin-3DS](https://github.com/leleletus/Funkin-3DS) (desde la `v0.1.0`, 2026-12-10), con la CIA ligera y el `.3dsx` sin datos del juego; así Universal-Updater y el actualizador de Switch (que leen la última release de su repositorio) no se mezclan. Se copia desde esta rama con `git archive feature/3ds-port 3ds docs/3DS_PORT.md`. La CIA completa (con los datos dentro) no se publica: la licencia de los archivos oficiales prohíbe distribuirlos.
+**Releases públicas:** en este repositorio (desde la `v0.1.0`, 2026-12-10), solo la CIA ligera y el `.3dsx` sin datos del juego. Va aparte de leleletus/Funkin porque Universal-Updater y el actualizador de Switch leen la última release de su repositorio y no deben mezclarse. La CIA completa (con los datos dentro) no se publica: la licencia de los archivos oficiales prohíbe distribuirlos.
 
 Los datos del juego **no son los archivos originales copiados tal cual**: la 3DS no puede leer los PNG de 1280x720, los atlas de Adobe Animate, los charts JSON ni el audio del juego de PC. `3ds/tools/convert_assets.py` (lo llama `build_all.sh`) los genera desde el submódulo `assets` oficial: texturas `.t3x` a 1/3 de tamaño para la pantalla de 400x240 agrupadas en atlas `.atl`, personajes de Animate horneados en fotogramas, charts `.chart` binarios, música en Vorbis de 32 kHz (instrumental + voz rival en `music.ogg`, voz del jugador en `voices.ogg`), efectos `.pcm`/`.ogg` y cinemáticas `.mpg`. Son unos 1000 archivos y ~330 MB, no se suben a GitHub (son de The Funkin' Crew) y cada uno los genera en su PC.
 
@@ -98,13 +98,13 @@ Hay dos formas de llevarlo a la consola; las dos usan los mismos datos:
 
 También escribe `3ds/release/SHA256SUMS` y se para si un archivo de `public/` pasa de 8 MB (señal de que lleva los datos dentro). `3ds/release/` está en `.gitignore`.
 
-Publicar una versión nueva (solo los de `public/`), desde el repositorio `leleletus/Funkin-3DS`:
+Publicar una versión nueva (solo los de `public/`):
 
 ```bash
-git -C ~/Funkin-3ds archive feature/3ds-port 3ds docs/3DS_PORT.md | tar -x -C ~/Funkin-3DS
-cd ~/Funkin-3DS && git add -A && git commit -m "..." && git push
+cd ~/Funkin-3DS
+git add -A && git commit -m "..." && git push
 git tag -a v0.2.0 -m "..." && git push origin v0.2.0
-gh release create v0.2.0 ~/Funkin-3ds/3ds/release/public/* --repo leleletus/Funkin-3DS --title "..." --notes-file <notas> --latest
+gh release create v0.2.0 3ds/release/public/* --repo leleletus/Funkin-3DS --title "..." --notes-file <notas> --latest
 ```
 
 Para probar en tu consola: la `funkin3ds-full.cia` por FTP a `sdmc:/cias/` (o `build_cia.sh --full --qr` y FBI *Remote Install*) e instalar con FBI; o el `funkin3ds-full.3dsx` a `sdmc:/3ds/` y abrirlo desde el Homebrew Launcher.
